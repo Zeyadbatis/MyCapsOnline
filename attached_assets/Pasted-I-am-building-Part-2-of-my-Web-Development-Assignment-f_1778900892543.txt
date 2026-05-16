@@ -1,0 +1,150 @@
+I am building Part 2 of my Web Development Assignment for a taxi booking system called CabsOnline.
+
+Context:
+Part 1 was built using HTML, JavaScript, PHP, and MySQL. It has:
+- booking.html / booking.js / booking.php for customer taxi bookings
+- admin.html / admin.js / admin.php for searching bookings and assigning taxis
+
+For Part 2, I need to refactor and extend the system using a modern framework. I want to build a React app using Vite. The app should be browser-accessible and suitable for deployment on Replit.
+
+Important:
+- Do NOT modify Part 1 files.
+- Build this as a separate Part 2 React application.
+- Use React + Vite + CSS.
+- Use localStorage for prototype data storage instead of a backend database.
+- The app should be clean, modern, responsive, and easy to use.
+- Add clear comments at the top of important files and above major functions.
+- Use simple code that is easy for a student to understand.
+
+Main goal:
+Create a modern CabsOnline taxi booking application with four extended features:
+
+1. Modern Customer Booking Form
+- A customer can enter:
+  - customer name
+  - phone number
+  - unit number optional
+  - street number
+  - street name
+  - pickup suburb
+  - destination suburb
+  - pickup date
+  - pickup time
+- Validate required fields.
+- Phone number must contain only numbers and be 10 to 12 digits long.
+- Pickup date and time must not be earlier than the current date/time.
+- When booking is submitted, generate a booking reference number in this format:
+  BRN00001, BRN00002, BRN00003, etc.
+- Store the booking in localStorage.
+- New bookings should start with status “unassigned”.
+- Show a confirmation message containing:
+  - booking reference number
+  - pickup date
+  - pickup time
+
+2. Admin Booking Dashboard
+- Create an admin page/dashboard.
+- Show all bookings in a table.
+- Table columns should include:
+  - booking reference number
+  - customer name
+  - phone
+  - pickup suburb
+  - destination suburb
+  - pickup date and time
+  - status
+  - assigned driver
+  - action
+- Add search by booking reference number.
+- If the search box is empty, show urgent bookings only:
+  - status is “unassigned”
+  - pickup date/time is within 2 hours from the current time
+- If a reference number is typed, validate the format first:
+  - must match BRN followed by five digits, for example BRN00001
+- If invalid, show an error message.
+- If valid but not found, show “No booking found”.
+- Include buttons/actions for assigning a driver.
+
+3. Driver Query/Search Service
+- Create a driver page or section.
+- Use sample driver data stored in localStorage or initialized in the app.
+- Each driver should have:
+  - driver ID, for example D001
+  - name
+  - phone
+  - car model
+  - location/suburb
+  - status: Available or Busy
+- Show drivers in a table/card layout.
+- Add search/filter by:
+  - driver ID
+  - driver name
+  - suburb/location
+  - availability status
+- Make it easy for the admin to choose an available driver when assigning a booking.
+
+4. Customer Booking Status Tracker
+- Create a tracking page/section.
+- Customer enters a booking reference number, for example BRN00001.
+- The app shows booking details:
+  - booking reference number
+  - customer name
+  - pickup suburb
+  - destination suburb
+  - pickup date and time
+  - current status
+  - assigned driver if available
+  - estimated arrival time
+- If booking is unassigned, show a clear message like:
+  “Your booking has been received and is waiting for driver assignment.”
+- If booking is assigned, show:
+  “Your taxi has been assigned.”
+- If no booking is found, show an error message.
+
+Navigation:
+- Create a simple navigation bar with these pages/sections:
+  - Book Taxi
+  - Admin Dashboard
+  - Drivers
+  - Track Booking
+
+Design requirements:
+- Modern, clean UI.
+- Responsive layout for desktop and mobile.
+- Use readable fonts, spacing, cards, tables, and buttons.
+- Use clear success/error messages.
+- Make the app feel like an improved version of Part 1.
+
+Data requirements:
+- Use localStorage to store:
+  - bookings
+  - drivers
+- On first load, initialize sample drivers if they do not already exist.
+- Optional: initialize a few sample bookings for testing, but make sure the user can create new bookings.
+
+Assignment README support:
+After building the app, also create a README.DOC or README.md draft with these sections:
+1. Public URL of the deployed application
+2. Technology stack used
+3. How to run and build the project locally
+4. Microservice API endpoints used
+   - State that no backend API was used because this Part 2 prototype uses browser localStorage.
+5. Feature descriptions
+6. Testing instructions
+   - Include example booking references
+   - Include sample driver IDs
+7. Limitations or known issues
+8. Reflection on AI-supported development process
+
+Testing:
+Make sure the app can do this full flow:
+1. Customer creates a booking.
+2. Booking appears in Admin Dashboard.
+3. Admin searches the booking by reference number.
+4. Admin assigns an available driver.
+5. Driver status changes to Busy.
+6. Customer enters the booking reference in Track Booking.
+7. Customer sees assigned driver and booking status.
+
+Please generate the full React + Vite project structure and code.
+Keep the code simple, readable, and well-commented.
