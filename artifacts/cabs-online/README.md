@@ -21,36 +21,47 @@ CabsOnline is a modern taxi booking web application built with React + Vite as P
 | Forms | React Hook Form + Zod |
 | UI Components | shadcn/ui (Radix UI primitives) |
 | Styling | Tailwind CSS |
+| PDF Generation | jsPDF |
 | Data Storage | Browser localStorage |
 | Package Manager | pnpm |
 
 ---
 
-## 3. How to Run and Build the Project Locally
+## 3. How to Run Locally
 
 ### Prerequisites
-- Node.js 18+
-- pnpm (`npm install -g pnpm`)
 
-### Run in Development
+- **Node.js** v18 or higher — download from https://nodejs.org
+- **pnpm** — install by running:
+  ```
+  npm install -g pnpm
+  ```
 
-```bash
-# Install dependencies
-pnpm install
+### Steps
 
-# Start the development server
-pnpm --filter @workspace/cabs-online run dev
-```
+1. **Download the project** — click the three-dot menu in Replit and choose "Download as zip", then extract it.
 
-The app will be available at `http://localhost:<PORT>/`
+2. **Open a terminal** in the extracted project folder (the root folder that contains `pnpm-workspace.yaml`).
 
-### Build for Production
+3. **Install dependencies:**
+   ```
+   pnpm install
+   ```
 
-```bash
-pnpm --filter @workspace/cabs-online run build
-```
+4. **Start the app:**
+   ```
+   pnpm --filter @workspace/cabs-online run dev
+   ```
 
-The production build will be output to `artifacts/cabs-online/dist/public/`.
+5. **Open your browser** and go to:
+   ```
+   http://localhost:5173
+   ```
+
+The app runs entirely in the browser using localStorage — no database or server setup is needed.
+
+### To stop the app
+Press `Ctrl + C` in the terminal.
 
 ---
 
@@ -77,6 +88,7 @@ Customers can submit a taxi booking by entering their name, phone, address detai
 - Booking reference numbers are auto-generated in the format `BRN00001`, `BRN00002`, etc.
 - Bookings are saved to localStorage with status `"unassigned"`
 - A confirmation panel displays the reference number, pickup date, and time on success
+- Customers can download a **PDF confirmation receipt** from the confirmation screen
 
 ### Feature 2 — Admin Booking Dashboard (`/admin`)
 Administrators can view, search, and manage all bookings.
@@ -105,19 +117,21 @@ Customers can track the current status of their booking.
 
 ### Full End-to-End Test Flow
 
-1. **Open the app** — sample drivers and bookings are pre-loaded automatically
-2. **Book Taxi page** — fill in the form and submit to create a new booking
-3. **Admin Dashboard page** — leave the search empty to see urgent bookings, or search by reference
-4. **Assign a driver** — click "Assign Driver" on an unassigned booking, pick a driver
-5. **Track Booking page** — enter the reference number to see the updated status and driver info
+1. Open the app at `http://localhost:5173` — sample drivers and bookings load automatically on first visit
+2. **Book Taxi page** — fill in the form and submit; download the PDF receipt from the confirmation screen
+3. **Admin Dashboard page** — leave the search empty to see urgent bookings, or type a reference number
+4. **Assign a driver** — click "Assign Driver" on an unassigned booking, pick a driver from the modal
+5. **Track Booking page** — enter the reference number to see the updated status and assigned driver details
 
-### Example Booking References (pre-seeded)
+### Example Booking References (pre-seeded on first load)
+
 | Reference | Customer | Status |
 |-----------|----------|--------|
-| `BRN00001` | John Smith | Unassigned (urgent — pickup ~2 hrs from app init) |
-| `BRN00002` | Emily Brown | Assigned to D001 |
+| `BRN00001` | John Smith | Unassigned (pickup ~2 hrs from first app load — appears in urgent list) |
+| `BRN00002` | Emily Brown | Assigned to driver D001 |
 
-### Sample Driver IDs (pre-seeded)
+### Sample Driver IDs (pre-seeded on first load)
+
 | Driver ID | Name | Suburb | Status |
 |-----------|------|--------|--------|
 | `D001` | James Carter | Sydney CBD | Available |
@@ -127,10 +141,13 @@ Customers can track the current status of their booking.
 | `D005` | Tom Williams | Newtown | Available |
 
 ### Validation to Test
-- **Phone field**: try entering letters or fewer than 10 digits — should show an error
-- **Pickup date/time**: try selecting a past date/time — should be rejected
-- **Admin search**: try typing `BRN1` or `INVALID` — should show format error
-- **Track booking**: try `BRN99999` — should show "No booking found"
+
+- **Phone field**: enter letters or fewer than 10 digits → error shown
+- **Pickup date/time**: select a past date/time → rejected with error
+- **Admin search**: type `BRN1` or `INVALID` → format error shown
+- **Track booking**: try `BRN99999` → "No booking found"
+
+> **Note:** localStorage data persists across page refreshes. To reset to the original sample data, open browser DevTools → Application → Local Storage → delete the `cabsOnline_bookings` and `cabsOnline_drivers` keys, then refresh the page.
 
 ---
 
@@ -141,7 +158,7 @@ Customers can track the current status of their booking.
 - **No real-time updates**: If the same app is open in two browser tabs, changes in one tab won't automatically appear in the other without refreshing.
 - **Estimated arrival**: The "15 minutes" arrival estimate on the tracking page is a static placeholder, not calculated from real driver location.
 - **No pagination**: All bookings and drivers are shown in a single table. Large datasets could become unwieldy.
-- **BRN00002 seeded as past booking**: The second sample booking has a past pickup date to demonstrate the "assigned" state — it will not appear in the urgent bookings list.
+- **BRN00001 urgency window**: The first sample booking is seeded with a pickup 2 hours from the moment the app first loads. After that window passes it will no longer appear as urgent — create a new booking to test the urgent filter again.
 
 ---
 
@@ -155,6 +172,7 @@ This project was developed with the assistance of an AI coding agent (Replit Age
 - Set up routing, form validation logic (Zod schemas), and localStorage utilities
 - Applied a consistent visual theme and responsive layout
 - Suggested and implemented the data models for bookings and drivers
+- Added the PDF confirmation receipt feature using jsPDF
 
 **What I reviewed and customised:**
 - Verified the business logic matched the assignment requirements (reference number format, urgent booking criteria, driver assignment flow)
